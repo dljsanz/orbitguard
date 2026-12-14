@@ -1,0 +1,14 @@
+[package]
+name = "demo-usd"
+version = "0.1.0"
+edition = "2021"
+description = "SEP-41 Testnet USD token with Protocol 30 CAP-84 MuxedAddress support for zero-cost OrbitGuard demos"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

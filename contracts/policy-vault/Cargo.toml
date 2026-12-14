@@ -1,0 +1,17 @@
+[package]
+name = "policy-vault"
+version = "0.1.0"
+edition = "2021"
+description = "OrbitGuard AI Agent spending-guardrail vault with Protocol 30 CAP-87 ML-DSA-65 post-quantum kill-switch and CAP-84 muxed billing settlement"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+demo-usd = { path = "../demo-usd" }
+muxed-billing-router = { path = "../muxed-billing-router" }
+ml-dsa = "0.1.3"

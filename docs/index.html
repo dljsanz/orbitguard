@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='white'%3EOG%3C/text%3E%3C/svg%3E" />
+    <title>OrbitGuard v2.0 — Stellar Protocol 30 AI Agent Payment Guardrails</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --surface: #121826;
+        --surface-2: #182032;
+        --border: #263147;
+        --text: #eef2f8;
+        --muted: #8fa0bc;
+        --accent: #38bdf8;
+        --ok: #22c55e;
+        --danger: #ef4444;
+        --warn: #f59e0b;
+        --pq: #a855f7;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: radial-gradient(circle at 15% 0%, #162238 0%, var(--bg) 52%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .shell {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 16px 22px 36px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #0ea5e9, #a855f7);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 14px;
+        color: #fff;
+      }
+      h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+      .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 5px 9px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .badge.ok { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+      .badge.frozen { border-color: rgba(168, 85, 247, 0.65); background: rgba(168, 85, 247, 0.16); color: #e9d5ff; }
+      .badge.p30 { border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+      .badge.mode { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+
+      .wallet-btn {
+        appearance: none;
+        border: 1px solid rgba(56, 189, 248, 0.65);
+        background: rgba(14, 165, 233, 0.16);
+        color: #e0f2fe;
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .wallet-btn:hover { background: rgba(14, 165, 233, 0.28); border-color: #38bdf8; }
+      .wallet-btn.connected { border-color: rgba(34, 197, 94, 0.65); background: rgba(34, 197, 94, 0.15); color: #bbf7d0; }
+
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .kpi-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--muted);
+      }
+      .kpi-val {
+        margin-top: 5px;
+        font-family: var(--mono);
+        font-size: 21px;
+        font-weight: 700;
+      }
+      .kpi-sub {
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 440px minmax(0, 1fr);
+        gap: 15px;
+        margin-top: 14px;
+        align-items: start;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 15px;
+        min-width: 0;
+      }
+      .card + .card { margin-top: 13px; }
+      .card-title {
+        margin: 0 0 11px;
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .card-title span.tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 9px;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--muted);
+        border-radius: 6px;
+        padding: 5px 9px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .tab-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.14);
+        color: #e0f2fe;
+      }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+
+      .policy-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .mini-stat {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      .mini-stat .l { font-size: 11px; color: var(--muted); }
+      .mini-stat .v { font-family: var(--mono); font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+      .progress-track {
+        height: 7px;
+        background: #0d1320;
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 11px;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #38bdf8, #22c55e);
+        transition: width 0.25s ease;
+      }
+
+      .controls { display: grid; gap: 8px; }
+      .info-box {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 11px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .info-box strong { color: var(--text); }
+      .info-box a { color: var(--accent); text-decoration: none; }
+      .info-box a:hover { text-decoration: underline; }
+
+      .form-row {
+        display: grid;
+        gap: 4px;
+      }
+      .form-row label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      input, select {
+        width: 100%;
+        background: #0b101b;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 7px 9px;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .inline-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .action-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 11px;
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        color: var(--text);
+        background: var(--surface-2);
+        transition: border-color 0.15s, transform 0.1s;
+      }
+      .action-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+      .action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .action-btn.btn-ok { border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.12); }
+      .action-btn.btn-accent { border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.12); }
+      .action-btn.btn-danger { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.12); }
+      .action-btn.btn-pq { border-color: rgba(168, 85, 247, 0.55); background: rgba(168, 85, 247, 0.14); }
+      .action-btn small { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+      .code-out {
+        background: #0a0f18;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 8px 10px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: #bae6fd;
+        word-break: break-all;
+        line-height: 1.45;
+      }
+
+      .contracts-list {
+        display: grid;
+        gap: 7px;
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .contract-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 9px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .contract-item span { flex-shrink: 0; color: var(--muted); }
+      .contract-item a {
+        color: var(--accent);
+        text-decoration: none;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .contract-item a:hover { text-decoration: underline; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th, td {
+        text-align: left;
+        padding: 8px 9px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td.mono { font-family: var(--mono); font-size: 11px; }
+
+      .feed {
+        display: grid;
+        gap: 8px;
+        max-height: 390px;
+        overflow-y: auto;
+      }
+      .event-row {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 8px;
+        padding: 9px 11px;
+      }
+      .event-row.APPROVED { border-left-color: var(--ok); }
+      .event-row.BLOCKED { border-left-color: var(--danger); }
+      .event-row.PQ_FREEZE, .event-row.PQ_UNFREEZE, .event-row.PQ_VERIFIED { border-left-color: var(--pq); }
+      .event-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .pill {
+        font-family: var(--mono);
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .pill.APPROVED { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+      .pill.BLOCKED { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+      .pill.PQ_FREEZE, .pill.PQ_UNFREEZE, .pill.PQ_VERIFIED { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; }
+      .event-detail { margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+      .event-links {
+        margin-top: 5px;
+        font-family: var(--mono);
+        font-size: 11px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .event-links a { color: var(--accent); text-decoration: none; }
+      .event-links a:hover { text-decoration: underline; }
+      .status-bar {
+        margin-top: 9px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        min-height: 16px;
+        word-break: break-word;
+      }
+      .empty { color: var(--muted); font-size: 12px; padding: 12px 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body class="notranslate">
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <div class="logo">OG</div>
+          <div>
+            <h1>OrbitGuard v2.0</h1>
+            <p class="subtitle">Non-Custodial x402/MPP Guardrails • CAP-84 W-Address Billing • CAP-87 ML-DSA-65 Kill-Switch</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="badge p30">TESTNET • PROTOCOL 30</span>
+          <span id="rpcModeBadge" class="badge mode">DIRECT RPC</span>
+          <span id="vaultStateBadge" class="badge ok">VAULT ACTIVE</span>
+          <button id="btnConnectWallet" class="wallet-btn">Connect Freighter (Testnet)</button>
+        </div>
+      </header>
+
+      <section class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Vault Balance (dUSD)</div>
+          <div class="kpi-val" id="kpiBalance">--</div>
+          <div class="kpi-sub" id="kpiSpent">Live Soroban RPC read...</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Agent 24h Remaining</div>
+          <div class="kpi-val" id="kpiRemaining">--</div>
+          <div class="kpi-sub" id="kpiCaps">Per-tx cap: -- • Window: --</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Merchant Treasury (CAP-84)</div>
+          <div class="kpi-val" id="kpiTreasury">--</div>
+          <div class="kpi-sub" id="kpiTenants">Tenants attributed: --</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">CAP-87 ML-DSA-65 Nonce</div>
+          <div class="kpi-val" id="kpiNonce">--</div>
+          <div class="kpi-sub" id="kpiPqHash">PQ Key SHA-256: --</div>
+        </div>
+      </section>
+
+      <main class="main-grid">
+        <div>
+          <section class="card">
+            <h2 class="card-title">
+              Interactive Workbench
+              <span class="tag" id="walletBalanceTag">Freighter: Read-Only</span>
+            </h2>
+
+            <div class="policy-grid">
+              <div class="mini-stat">
+                <div class="l">Agent Per-Tx Cap</div>
+                <div class="v" id="statPerTx">--</div>
+              </div>
+              <div class="mini-stat">
+                <div class="l">24h Budget Used</div>
+                <div class="v" id="statUsed">--</div>
+              </div>
+            </div>
+            <div class="progress-track"><div id="budgetBar" class="progress-fill" style="width: 0%"></div></div>
+
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="sim">Attack Sim</button>
+              <button class="tab-btn" data-tab="tryit">Freighter</button>
+              <button class="tab-btn" data-tab="policy">Policy Admin</button>
+              <button class="tab-btn" data-tab="codec">CAP-84 Codec</button>
+              <button class="tab-btn hidden" id="tabBtnSandbox" data-tab="sandbox">Sandbox</button>
+            </div>
+
+            <!-- Tab 0: Zero-Wallet Live Stellar Testnet RPC Guardrail Simulator -->
+            <div class="tab-panel active" id="panel-sim">
+              <div class="controls">
+                <div class="info-box">
+                  <strong>No Wallet Required:</strong> Runs live <code>simulateTransaction</code> directly against deployed <strong>Stellar Testnet Protocol 30</strong> contracts (real Soroban VM verdict, 0 gas).
+                </div>
+                <button class="action-btn btn-ok" id="btnSimValid">
+                  <span>1. Simulate Valid x402 ($0.50 -&gt; W#1001)</span>
+                  <small>Live RPC OK</small>
+                </button>
+                <button class="action-btn btn-danger" id="btnSimOverlimit">
+                  <span>2. Attack: Over-Limit ($10.00 &gt; $5.00)</span>
+                  <small>Vault #6</small>
+                </button>
+                <button class="action-btn btn-danger" id="btnSimInjection">
+                  <span>3. Attack: Prompt Injection (Attacker G...)</span>
+                  <small>Vault #8</small>
+                </button>
+                <button class="action-btn btn-pq" id="btnSimRogueRouter">
+                  <span>4. Attack: Rogue Caller -&gt; BillingRouter</span>
+                  <small>Router #6</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab 1: Judge 1-Click Testnet Try-It (Freighter) -->
+            <div class="tab-panel" id="panel-tryit">
+              <div class="controls">
+                <div class="info-box" id="freighterInfoBox">
+                  <strong>Live Testnet Sign-In:</strong> Connect <a href="https://www.freighter.app/" target="_blank" rel="noreferrer">Freighter</a> on <strong>Testnet</strong> to mint free <code>dUSD</code> and deposit straight into <code>PolicyVault</code> on-chain — no admin key required.
+                </div>
+                <button class="action-btn btn-ok" id="btnJudgeMint">
+                  <span>1. Mint 10 dUSD to My Freighter Wallet</span>
+                  <small>SEP-41 Faucet</small>
+                </button>
+                <button class="action-btn btn-accent" id="btnJudgeDeposit">
+                  <span>2. Deposit 10 dUSD into PolicyVault</span>
+                  <small>Live Testnet Tx</small>
+                </button>
+                <button class="action-btn" id="btnAddToken">
+                  <span>3. Add DemoUSD Token to Freighter</span>
+                  <small>SEP-41 Asset</small>
+                </button>
+                <button class="action-btn" id="btnRefreshRpc">
+                  <span>Refresh Live State from Soroban RPC</span>
+                  <small>Direct RPC</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab 2: Policy Admin -->
+            <div class="tab-panel" id="panel-policy">
+              <div class="controls">
+                <div class="info-box" id="adminRoleHint">
+                  <strong>Admin Guard:</strong> Connect the vault admin wallet via Freighter to execute on-chain policy updates, or copy the generated <code>stellar</code> CLI command below.
+                </div>
+                <div class="inline-2">
+                  <div class="form-row">
+                    <label for="inputPerTx">Max Per-Tx (dUSD)</label>
+                    <input id="inputPerTx" type="number" step="0.5" min="0.5" value="5" />
+                  </div>
+                  <div class="form-row">
+                    <label for="inputWindow">24h Limit (dUSD)</label>
+                    <input id="inputWindow" type="number" step="1" min="1" value="20" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="inputWhitelist">Whitelisted Merchant Contract (C...)</label>
+                  <input id="inputWhitelist" type="text" placeholder="C..." />
+                </div>
+                <div class="inline-2">
+                  <button class="action-btn btn-ok" id="btnUpdatePolicy">
+                    <span>Update Policy</span>
+                    <small>Admin Tx</small>
+                  </button>
+                  <button class="action-btn btn-danger" id="btnRevokeAgent">
+                    <span>Revoke Agent</span>
+                    <small>Disable Key</small>
+                  </button>
+                </div>
+                <button class="action-btn" id="btnCopyCli">
+                  <span>Copy Exact stellar-cli Update Command</span>
+                  <small>CLI Fallback</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab 3: Interactive CAP-84 W-Address Codec -->
+            <div class="tab-panel" id="panel-codec">
+              <div class="controls">
+                <div class="form-row">
+                  <label for="codecContract">Target Contract ID (C...)</label>
+                  <input id="codecContract" type="text" placeholder="C..." />
+                </div>
+                <div class="form-row">
+                  <label for="codecTenant">Tenant / Workload ID (u64)</label>
+                  <input id="codecTenant" type="text" value="1001" />
+                </div>
+                <div class="code-out" id="codecWOutput">W...</div>
+                <div class="inline-2">
+                  <button class="action-btn btn-accent" id="btnCopyW">
+                    <span>Copy W-Address</span>
+                    <small>CAP-84</small>
+                  </button>
+                  <button class="action-btn" id="btnDecodeSample">
+                    <span>Load into Decoder</span>
+                    <small>Round-Trip</small>
+                  </button>
+                </div>
+                <div class="form-row">
+                  <label for="codecDecodeInput">Decode Any CAP-84 W-Address</label>
+                  <input id="codecDecodeInput" type="text" placeholder="Paste W... strkey" />
+                </div>
+                <div class="code-out" id="codecDecodeOut">Paste a W... address above to extract C-address + u64 tenant ID.</div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Local Sandbox (auto-enabled only when connected to localhost gateway with sandbox enabled) -->
+            <div class="tab-panel" id="panel-sandbox">
+              <div class="controls">
+                <div class="form-row">
+                  <label for="tenantSelect">CAP-84 Billing Tenant</label>
+                  <select id="tenantSelect">
+                    <option value="1001">Tenant #1001 (Research Agent)</option>
+                    <option value="1002">Tenant #1002 (Audit Agent)</option>
+                  </select>
+                </div>
+                <button class="action-btn btn-ok" id="btnSbRisk">
+                  <span>1. Non-Custodial x402 Risk Check</span>
+                  <small>$0.50 -> W...</small>
+                </button>
+                <button class="action-btn btn-ok" id="btnSbAudit">
+                  <span>2. Non-Custodial x402 Soroban Audit</span>
+                  <small>$1.50 -> W...</small>
+                </button>
+                <button class="action-btn btn-danger" id="btnSbOverlimit">
+                  <span>3. Simulate Over-Limit ($10 &gt; $5)</span>
+                  <small>#6 Blocked</small>
+                </button>
+                <button class="action-btn btn-danger" id="btnSbInjection">
+                  <span>4. Simulate Prompt Injection</span>
+                  <small>#8 Blocked</small>
+                </button>
+                <button class="action-btn btn-pq" id="btnSbPqToggle">
+                  <span id="pqBtnLabel">5. Activate ML-DSA-65 Kill-Switch</span>
+                  <small>CAP-87 PQ</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="status-bar" id="statusBar"></div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">Deployed Testnet Contracts <span class="tag">v2.0.0 • Stellar.Expert</span></h2>
+            <div class="contracts-list" id="contractsList"></div>
+          </section>
+        </div>
+
+        <div>
+          <section class="card">
+            <h2 class="card-title">CAP-84 W-Address Multi-Tenant Attribution <span class="tag">MuxedBillingRouter v2</span></h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tenant ID</th>
+                  <th>CAP-84 W-Address</th>
+                  <th>Settled</th>
+                  <th>Txs</th>
+                  <th>Last Service</th>
+                </tr>
+              </thead>
+              <tbody id="tenantsBody">
+                <tr><td colspan="5" class="empty">Querying live Soroban Testnet RPC...</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">
+              Live Guardrail &amp; Verification Stream
+              <span class="tag" id="streamSubtitle">Live Testnet Proof</span>
+            </h2>
+            <div class="feed" id="activityFeed">
+              <div class="empty">Loading verified Testnet transactions...</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
