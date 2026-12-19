@@ -1,0 +1,40 @@
+{
+  "name": "orbitguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "OrbitGuard: Protocol 30 Bell smart-account guardrails, CAP-84 muxed billing, CAP-87 post-quantum kill-switch, and x402/MPP gateway for AI agents on Stellar.",
+  "scripts": {
+    "preflight": "bash scripts/preflight.sh",
+    "deploy:testnet": "node scripts/deploy_testnet.mjs",
+    "gateway": "tsx src/gateway/server.ts",
+    "gateway:strict": "ORBITGUARD_DISABLE_SANDBOX=1 tsx src/gateway/server.ts",
+    "gateway:xlm:strict": "ORBITGUARD_ASSET=xlm ORBITGUARD_DISABLE_SANDBOX=1 tsx src/gateway/server.ts",
+    "agent:demo": "tsx examples/autonomous-agent.ts",
+    "agent:xlm": "ORBITGUARD_ASSET=xlm tsx examples/autonomous-agent.ts",
+    "mcp": "tsx src/mcp/server.ts",
+    "demo": "tsx scripts/demo.ts",
+    "build:web": "node scripts/build_web.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:contracts": "cargo test --workspace",
+    "build": "npm run build:web && tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/post-quantum": "0.8.0",
+    "@stellar/freighter-api": "^6.0.1",
+    "@stellar/stellar-sdk": "17.5.0",
+    "buffer": "^6.0.3",
+    "hono": "^4.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

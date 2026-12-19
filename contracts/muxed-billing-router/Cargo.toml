@@ -1,0 +1,16 @@
+[package]
+name = "muxed-billing-router"
+version = "0.1.0"
+edition = "2021"
+description = "Protocol 30 CAP-84 W-Address multi-tenant billing attribution router for AI agent x402/MPP payments"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+demo-usd = { path = "../demo-usd" }
+proptest = "1.5"

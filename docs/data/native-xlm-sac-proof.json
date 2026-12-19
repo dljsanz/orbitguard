@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-12-19T11:04:14.423Z",
+  "network": "stellar:testnet",
+  "protocolVersion": 30,
+  "custodyMode": "non-custodial",
+  "sandboxEnabled": false,
+  "assetMode": "xlm",
+  "activeAsset": "XLM",
+  "activeTokenId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "activeVaultId": "CD5O5U2U4MTXYBAWVOEYOJJ4OY6J5CE7PGN3MUUPB2HT4PRRUOLTSBOC",
+  "activeRouterId": "CD2U3DFMP74NU6WGF7Q4Z34AOSUGW6KAWHTGJBBJGXQGC2FNHBHYRJQM",
+  "agentPublicKey": "GBEDJ54GQ6NDYLXFVUAPVTAXP5MUVELQNLNMU6JV5XE7I5NNM4QWXHQE",
+  "steps": [
+    {
+      "step": "1. Non-Custodial Risk Check (0.50 XLM, Tenant #1001)",
+      "status": 200,
+      "txHash": "4b5bfa99a496e2d58fb6b64b3cf1d1f739781c5dddf5e62aa55dcd42004908e3",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4b5bfa99a496e2d58fb6b64b3cf1d1f739781c5dddf5e62aa55dcd42004908e3",
+      "payTo": "WD2U3DFMP74NU6WGF7Q4Z34AOSUGW6KAWHTGJBBJGXQGC2FNHBHYQAAAAAAAAAAD5FTNS"
+    },
+    {
+      "step": "2. Non-Custodial Audit API (1.50 XLM, Tenant #1002)",
+      "status": 200,
+      "txHash": "34a41984935625e66c9476fb11546ddea576d9d2aa0e5eb621cb73bf1cd6751e",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/34a41984935625e66c9476fb11546ddea576d9d2aa0e5eb621cb73bf1cd6751e",
+      "payTo": "WD2U3DFMP74NU6WGF7Q4Z34AOSUGW6KAWHTGJBBJGXQGC2FNHBHYQAAAAAAAAAAD5IC6S",
+      "auditGrade": "A"
+    },
+    {
+      "step": "3. Over-Limit (10.00 > 5.00 XLM cap)",
+      "status": 403,
+      "verdict": "ExceedsPerTxLimit (#6)"
+    },
+    {
+      "step": "4. Unregistered Stranger Key",
+      "status": 403,
+      "verdict": "SorobanAuthRejected"
+    },
+    {
+      "step": "5. Prompt Injection -> Unwhitelisted Attacker",
+      "status": 403,
+      "verdict": "MerchantNotWhitelisted (#8)"
+    }
+  ]
+}

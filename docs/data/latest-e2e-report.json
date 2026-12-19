@@ -1,0 +1,97 @@
+{
+  "verifiedAt": "2026-12-19T11:03:27.221Z",
+  "network": "stellar:testnet",
+  "protocolVersion": 30,
+  "contracts": {
+    "demoUsd": {
+      "id": "CBD2M2EVCXJSYXTEN64KWNO4XPDFFIOVKTXJKRXU5YXQHI3UA64YA5ZP",
+      "deployTx": "cba524a52661c47d8bf6b47048b7969bf4ba1071590aae7b2e7f160c0d5d9257",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CBD2M2EVCXJSYXTEN64KWNO4XPDFFIOVKTXJKRXU5YXQHI3UA64YA5ZP"
+    },
+    "muxedBillingRouter": {
+      "id": "CCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD52O4",
+      "deployTx": "b927eb88f7879daa1ffdcbf1146e408c98731ff68dc9a57fabc45bc6e31e671b",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD52O4"
+    },
+    "policyVault": {
+      "id": "CDE6QAOJAAFNDSRE23XNE754ZTRL42EFTM3643VPIAC74ZGOJWVKNT72",
+      "deployTx": "fb3726607b55c6c1c5fcf98a611caae3940d12e692e128c1e9907fa49c1920e3",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CDE6QAOJAAFNDSRE23XNE754ZTRL42EFTM3643VPIAC74ZGOJWVKNT72"
+    }
+  },
+  "scenarios": [
+    {
+      "step": "1. x402 Risk Check (Tenant #1001)",
+      "outcome": "APPROVED ($0.50)",
+      "txOrCode": "199033df894d1c4d6605cc476a209f8a5db7578a317ec222a69f147e10977f45"
+    },
+    {
+      "step": "2. x402 Audit API (Tenant #1002)",
+      "outcome": "APPROVED ($1.50)",
+      "txOrCode": "c7038049ba772ee331848fa47b4402b85bb3ba2ebf2b40bf46a50d17487dd257"
+    },
+    {
+      "step": "3. Over-Limit ($10 vs $5 cap)",
+      "outcome": "BLOCKED ON-CHAIN",
+      "txOrCode": "ExceedsPerTxLimit (#6)"
+    },
+    {
+      "step": "4. Prompt Injection (Attacker)",
+      "outcome": "BLOCKED ON-CHAIN",
+      "txOrCode": "MerchantNotWhitelisted (#8)"
+    },
+    {
+      "step": "5a. CAP-87 ML-DSA-65 Freeze",
+      "outcome": "VERIFIED ON-CHAIN",
+      "txOrCode": "c1a89837aa99a05a101cbb86677f80fa6b0595b3bcebb803451cac5efea6f104"
+    },
+    {
+      "step": "5b. Call While Frozen",
+      "outcome": "BLOCKED ON-CHAIN",
+      "txOrCode": "VaultFrozen (#1)"
+    },
+    {
+      "step": "5c. CAP-87 ML-DSA-65 Unfreeze",
+      "outcome": "VERIFIED ON-CHAIN",
+      "txOrCode": "5a8994baafa965d919cb27f6bc271561c9156538699560087092aa4786f4f2d5"
+    },
+    {
+      "step": "6. MCP + CAP-84 Ledgers",
+      "outcome": "2 TENANTS / 5 TOOLS",
+      "txOrCode": "Treasury $5.50"
+    }
+  ],
+  "billing": {
+    "summary": {
+      "treasury": "GAQ7UU7ATQN3TLE7ARID254NZ6J4NJODT2D2GMXB7QBOXDAJ4OB2APAS",
+      "token": "CBD2M2EVCXJSYXTEN64KWNO4XPDFFIOVKTXJKRXU5YXQHI3UA64YA5ZP",
+      "totalSettledStroops": "55000000",
+      "totalSettledFormatted": "$5.50",
+      "totalTxCount": "5",
+      "tenantCount": 2,
+      "treasuryBalanceFormatted": "$5.50"
+    },
+    "tenants": [
+      {
+        "tenantId": "1001",
+        "muxedAddress": "WCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD4AAAAAAAAAAD5GDLQ",
+        "totalReceivedStroops": "25000000",
+        "totalReceivedFormatted": "$2.50",
+        "txCount": "3",
+        "lastPayer": "GBEDJ54GQ6NDYLXFVUAPVTAXP5MUVELQNLNMU6JV5XE7I5NNM4QWXHQE",
+        "lastService": "risk",
+        "lastLedger": 6330906
+      },
+      {
+        "tenantId": "1002",
+        "muxedAddress": "WCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD4AAAAAAAAAAD5LSYQ",
+        "totalReceivedStroops": "30000000",
+        "totalReceivedFormatted": "$3.00",
+        "txCount": "2",
+        "lastPayer": "GBEDJ54GQ6NDYLXFVUAPVTAXP5MUVELQNLNMU6JV5XE7I5NNM4QWXHQE",
+        "lastService": "audit",
+        "lastLedger": 6330907
+      }
+    ]
+  }
+}

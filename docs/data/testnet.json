@@ -1,0 +1,152 @@
+{
+  "version": "v2.1.0",
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "protocolVersion": 30,
+  "deployedAt": "2026-12-19T11:01:54.418Z",
+  "contracts": {
+    "demoUsd": {
+      "id": "CBD2M2EVCXJSYXTEN64KWNO4XPDFFIOVKTXJKRXU5YXQHI3UA64YA5ZP",
+      "deployTx": "cba524a52661c47d8bf6b47048b7969bf4ba1071590aae7b2e7f160c0d5d9257",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CBD2M2EVCXJSYXTEN64KWNO4XPDFFIOVKTXJKRXU5YXQHI3UA64YA5ZP"
+    },
+    "muxedBillingRouter": {
+      "id": "CCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD52O4",
+      "deployTx": "b927eb88f7879daa1ffdcbf1146e408c98731ff68dc9a57fabc45bc6e31e671b",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD52O4"
+    },
+    "policyVault": {
+      "id": "CDE6QAOJAAFNDSRE23XNE754ZTRL42EFTM3643VPIAC74ZGOJWVKNT72",
+      "deployTx": "fb3726607b55c6c1c5fcf98a611caae3940d12e692e128c1e9907fa49c1920e3",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CDE6QAOJAAFNDSRE23XNE754ZTRL42EFTM3643VPIAC74ZGOJWVKNT72"
+    }
+  },
+  "accounts": {
+    "admin": "GBKIADPL2NLMSNI2JSTDXNPI7W3DAHN4BG42W5OZ5PQ245NR76DR6IQR",
+    "agent": "GBEDJ54GQ6NDYLXFVUAPVTAXP5MUVELQNLNMU6JV5XE7I5NNM4QWXHQE",
+    "treasury": "GAQ7UU7ATQN3TLE7ARID254NZ6J4NJODT2D2GMXB7QBOXDAJ4OB2APAS",
+    "attacker": "GD4UUDRKADRJ3ETPFGK6W23HV7BM74K4SIBP7V7V4FVGM322Z6ZXOI7L"
+  },
+  "muxedTenants": {
+    "1001": "WCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD4AAAAAAAAAAD5GDLQ",
+    "1002": "WCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD4AAAAAAAAAAD5LSYQ"
+  },
+  "postQuantum": {
+    "algorithm": "ML-DSA-65 (NIST FIPS 204 / CAP-87)",
+    "context": "OrbitGuard:PQ:v1",
+    "initialPublicKeySha256": "433923ae21aca4e055e339dd6a5d3a5aea5921b8eca13f89f68fd1ed53f328cf",
+    "publicKeySha256": "bb5e6654ed67dad4a729ab9adb209d846df58c19f66c030424bfa4a4bcf96b07"
+  },
+  "cap88BurstGuard": {
+    "maxTxsPerSecond": 3,
+    "minLedgerGap": 0,
+    "setBurstGuardTx": "014a0bec49f30cabe504a041395223fac207f365cfe19612e8126a101626dbe4"
+  },
+  "smokeTransactions": {
+    "authorizeVault": "aba3828caf9abd0c83620e4497e85fe543c62c74da0341ba385800d9063fc10b",
+    "mint": "2d9085416c37dde387d3e6c195dfa1c1ef6235bcdf600395bb0e950cbc02acdd",
+    "deposit": "4fc7fea60976788480cf30bb53bec7e0efaf110c90bd936be7283f3e0e88706e",
+    "setPolicy": "1be0580f1f3da4a9f1029ff74d021b54696400563a537e3d85b075efbbfb8f60",
+    "setBurstGuard": "014a0bec49f30cabe504a041395223fac207f365cfe19612e8126a101626dbe4",
+    "cap84Payment": "939229c884ef3343cf4bbcd1ea31ba1943ed79937244949af5a5a9432f8836bc",
+    "cap87KeyRotate": "189703a716b4c34310b74887be5f1e615c1203c31e707364ce19017ba7c618ce",
+    "cap87Freeze": "9f61d483ffb6b40514b76c52c32e46a5ad5a077960f2a62176f6ed723742bb07",
+    "cap87Unfreeze": "e5cf86ef220f7f80f212a45ccc6be7dffb6a42fed348e848fade58fef0cfdd26",
+    "rogueRouterBlocked": "BillingError::UnauthorizedCaller (#6)"
+  },
+  "nativeXlmSac": {
+    "asset": "native (XLM)",
+    "token": {
+      "id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+    },
+    "muxedBillingRouter": {
+      "id": "CD2U3DFMP74NU6WGF7Q4Z34AOSUGW6KAWHTGJBBJGXQGC2FNHBHYRJQM",
+      "deployTx": "205b94d8a803cfeb96857ac01b8e6ef8bf59a51aba289f22f06ad6978dc754d2",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CD2U3DFMP74NU6WGF7Q4Z34AOSUGW6KAWHTGJBBJGXQGC2FNHBHYRJQM"
+    },
+    "policyVault": {
+      "id": "CD5O5U2U4MTXYBAWVOEYOJJ4OY6J5CE7PGN3MUUPB2HT4PRRUOLTSBOC",
+      "deployTx": "37d915216ca53e486c4921cff7532f4034ebcc3b5828333d6e20b0f1411bad88",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CD5O5U2U4MTXYBAWVOEYOJJ4OY6J5CE7PGN3MUUPB2HT4PRRUOLTSBOC"
+    },
+    "muxedTenants": {
+      "1001": "WD2U3DFMP74NU6WGF7Q4Z34AOSUGW6KAWHTGJBBJGXQGC2FNHBHYQAAAAAAAAAAD5FTNS",
+      "1002": "WD2U3DFMP74NU6WGF7Q4Z34AOSUGW6KAWHTGJBBJGXQGC2FNHBHYQAAAAAAAAAAD5IC6S"
+    },
+    "postQuantum": {
+      "algorithm": "ML-DSA-65 (NIST FIPS 204 / CAP-87)",
+      "context": "OrbitGuard:PQ:v1",
+      "initialPublicKeySha256": "a7674769da5ce388d0bc887511bdd32a87b39dfa761573a78aef7edc47f0071a",
+      "publicKeySha256": "ed734661c83fc34285a0038d023acda6f9c10ea86234c3b02aee5f59a0b6dc65"
+    },
+    "cap88BurstGuard": {
+      "strictTestConfig": {
+        "maxTxsPerSecond": 2,
+        "minLedgerGap": 3
+      },
+      "activeConfig": {
+        "maxTxsPerSecond": 2,
+        "minLedgerGap": 0
+      },
+      "strictBurstGuardTx": "6dbe837b8350e71d23f309ecc382ec016c08e2affe0ea93ef871c8d228c04151",
+      "activeBurstGuardTx": "7d55110457406c42634144b4882e593126d48c2d00a801200039f53bb056eaa8",
+      "verifiedBlock": "VaultError::CooldownLedgerNotElapsed (#14)"
+    },
+    "smokeTransactions": {
+      "authorizeVault": "1b8fb29a24d3aa80d5e4437da7191ff2d4d1a40d0b73db95bb501a82894e5330",
+      "deposit50Xlm": "484e1bd496d0f42c4000b948155376f361e0b5e9dbde219faad16fda5c88b940",
+      "setPolicy": "caf164b1b7f1ea8fb9797e58e1f319adaba49cdd13cfd7e72de6e2868fb16635",
+      "setBurstGuardStrict": "6dbe837b8350e71d23f309ecc382ec016c08e2affe0ea93ef871c8d228c04151",
+      "cap84NativeXlmPayment": "30eda19d927d7365849cb2c7b270ce04b054f7c5a1eb21d1622464ed69ed4a5a",
+      "cap88RetryStormBlocked": "VaultError::CooldownLedgerNotElapsed (#14)",
+      "setBurstGuardActive": "7d55110457406c42634144b4882e593126d48c2d00a801200039f53bb056eaa8",
+      "cap87KeyRotate": "b82af5363723de457f5e0f90fff390f6344821ab5785a432041fac7d3ff2b8df",
+      "cap87Freeze": "d525eb99ff13dc342510ffc85970a5a13278c0ebc87018a1889c7a5639715f26",
+      "cap87Unfreeze": "1c75d2ccf85daa2b10da910cb6d39f024378301f680b2d1d6eb4e1ed2fe1ed96",
+      "rogueRouterBlocked": "BillingError::UnauthorizedCaller (#6)"
+    }
+  },
+  "previousDeploymentV2": {
+    "version": "v2.0.0",
+    "deployedAt": "2026-12-13T22:59:32.845Z",
+    "contracts": {
+      "demoUsd": {
+        "id": "CCKBYP5ROOSCFOQADDLOAITZL6F5ECAJP4FX2P6BDTUROYIANLM7MAIF",
+        "deployTx": "9525cc069083002ffda3be5350fcb5d8aba398ee3cf16be9da486f63845718a5",
+        "explorer": "https://stellar.expert/explorer/testnet/contract/CCKBYP5ROOSCFOQADDLOAITZL6F5ECAJP4FX2P6BDTUROYIANLM7MAIF"
+      },
+      "muxedBillingRouter": {
+        "id": "CBYTZ5RKIBSYHTNP76SIALLYJWG2UPTLBMUCZC3KXQD5DWOFHCB7G5JJ",
+        "deployTx": "e523257e95863d4f65a6fdbffc5d8a601a2cb815c2b477ff27b8234ef4ba2e9a",
+        "explorer": "https://stellar.expert/explorer/testnet/contract/CBYTZ5RKIBSYHTNP76SIALLYJWG2UPTLBMUCZC3KXQD5DWOFHCB7G5JJ"
+      },
+      "policyVault": {
+        "id": "CAGL2MBKTDEO3YCEEDAHSCEG4YUFTOD2JPDMQHWDDGGDBVAUEYIXA7N3",
+        "deployTx": "64a4a480cf56d5feaae7e81ad52cc1429dc4a4b586f55a18af01e3ec35d7f007",
+        "explorer": "https://stellar.expert/explorer/testnet/contract/CAGL2MBKTDEO3YCEEDAHSCEG4YUFTOD2JPDMQHWDDGGDBVAUEYIXA7N3"
+      }
+    }
+  },
+  "previousDeploymentV1": {
+    "version": "v1.0.0",
+    "deployedAt": "2026-12-13T15:01:17.514Z",
+    "contracts": {
+      "demoUsd": {
+        "id": "CCOBDTIVNRQT4AYQKZPQSR6VBDXWCLXAWGQN2VLXDZSKV3EL7FDKKY3F",
+        "deployTx": "a743ae43c720fd90b07daa257fa0ec39ae72bd54d2a1b031da393cdb3f34708d",
+        "explorer": "https://stellar.expert/explorer/testnet/contract/CCOBDTIVNRQT4AYQKZPQSR6VBDXWCLXAWGQN2VLXDZSKV3EL7FDKKY3F"
+      },
+      "muxedBillingRouter": {
+        "id": "CBZAOCM7D2CVBSJWF4MY2WTZ5F7FRHHCXSGQNHQMQCRXIQV3SDIRNCM6",
+        "deployTx": "f72b1c65ea073f827c3d0ad49995be5b6cfbe170e567b41e67c75bc06bf3b80c",
+        "explorer": "https://stellar.expert/explorer/testnet/contract/CBZAOCM7D2CVBSJWF4MY2WTZ5F7FRHHCXSGQNHQMQCRXIQV3SDIRNCM6"
+      },
+      "policyVault": {
+        "id": "CAVYY6EWNKEHG7Y7MAFNCKH2DX5CWVZKDPJ5YAP3TFZMNMO36IECCGCR",
+        "deployTx": "76fa5238b83e8d64f9309762da4949ce8466a76b133b1640e5f3d2216492b88c",
+        "explorer": "https://stellar.expert/explorer/testnet/contract/CAVYY6EWNKEHG7Y7MAFNCKH2DX5CWVZKDPJ5YAP3TFZMNMO36IECCGCR"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.vite/
+target/
+*.wasm
+!contracts/prebuilt/*.wasm
+
+# Environment & Secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+.stellar/
+probe-keys.json
+testnet-keys.json
+.runtime/
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+tmp/
+.tmp/
+
+# Test & coverage artifacts
+coverage/
+.vitest/
+test_snapshots/

@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OrbitGuard — Stellar Protocol 30 AI Agent Payment Guardrails</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --surface: #121826;
+        --surface-2: #182032;
+        --border: #263147;
+        --text: #eef2f8;
+        --muted: #8fa0bc;
+        --accent: #38bdf8;
+        --ok: #22c55e;
+        --danger: #ef4444;
+        --warn: #f59e0b;
+        --pq: #a855f7;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: radial-gradient(circle at 15% 0%, #162238 0%, var(--bg) 52%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .shell {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 18px 22px 44px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #0ea5e9, #a855f7);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 15px;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+      .subtitle {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 5px 9px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .badge.ok { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+      .badge.frozen { border-color: rgba(168, 85, 247, 0.65); background: rgba(168, 85, 247, 0.16); color: #e9d5ff; }
+      .badge.p30 { border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 15px;
+      }
+      .kpi-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--muted);
+      }
+      .kpi-val {
+        margin-top: 6px;
+        font-family: var(--mono);
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .kpi-sub {
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 420px minmax(0, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+        align-items: start;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 15px 16px;
+      }
+      .card + .card { margin-top: 14px; }
+      .card-title {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .card-title span.tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .policy-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .mini-stat {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 11px;
+      }
+      .mini-stat .l { font-size: 11px; color: var(--muted); }
+      .mini-stat .v { font-family: var(--mono); font-size: 15px; font-weight: 700; margin-top: 3px; }
+
+      .progress-track {
+        height: 8px;
+        background: #0d1320;
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #38bdf8, #22c55e);
+        transition: width 0.25s ease;
+      }
+
+      .controls {
+        display: grid;
+        gap: 9px;
+      }
+      .tenant-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+      select {
+        background: #0b101b;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      button {
+        appearance: none;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--text);
+        background: var(--surface-2);
+        transition: border-color 0.15s, transform 0.1s;
+      }
+      button:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+      button:disabled { opacity: 0.55; cursor: wait; }
+      button.btn-ok { border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.12); }
+      button.btn-danger { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.12); }
+      button.btn-pq { border-color: rgba(168, 85, 247, 0.55); background: rgba(168, 85, 247, 0.14); }
+      button small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+      .contracts-list {
+        display: grid;
+        gap: 7px;
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .contract-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 9px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .contract-item span {
+        flex-shrink: 0;
+        color: var(--muted);
+      }
+      .contract-item a {
+        color: var(--accent);
+        text-decoration: none;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .contract-item a:hover { text-decoration: underline; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th, td {
+        text-align: left;
+        padding: 8px 9px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td.mono {
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .w-trunc {
+        max-width: 260px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-block;
+        vertical-align: bottom;
+      }
+
+      .feed {
+        display: grid;
+        gap: 9px;
+        max-height: 360px;
+        overflow-y: auto;
+      }
+      .event-row {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .event-row.APPROVED { border-left-color: var(--ok); }
+      .event-row.BLOCKED { border-left-color: var(--danger); }
+      .event-row.PQ_FREEZE, .event-row.PQ_UNFREEZE { border-left-color: var(--pq); }
+      .event-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .pill {
+        font-family: var(--mono);
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        text-transform: uppercase;
+      }
+      .pill.APPROVED { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+      .pill.BLOCKED { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+      .pill.PQ_FREEZE, .pill.PQ_UNFREEZE { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; }
+      .event-detail {
+        margin-top: 5px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .event-links {
+        margin-top: 6px;
+        font-family: var(--mono);
+        font-size: 11px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .event-links a { color: var(--accent); text-decoration: none; }
+      .event-links a:hover { text-decoration: underline; }
+      .status-bar {
+        margin-top: 10px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        min-height: 16px;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 12px;
+        padding: 14px 4px;
+      }
+    </style>
+  </head>
+  <body class="notranslate">
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <div class="logo">OG</div>
+          <div>
+            <h1>OrbitGuard Console</h1>
+            <p class="subtitle">AI Agent x402/MPP Guardrails • CAP-84 W-Address Billing • CAP-87 ML-DSA-65 Kill-Switch</p>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge p30">STELLAR TESTNET • PROTOCOL 30</span>
+          <span class="badge p30">CAP-84 MUXED</span>
+          <span class="badge p30">CAP-87 ML-DSA-65</span>
+          <span id="vaultStateBadge" class="badge ok">VAULT ACTIVE</span>
+        </div>
+      </header>
+
+      <section class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Vault Balance (dUSD)</div>
+          <div class="kpi-val" id="kpiBalance">--</div>
+          <div class="kpi-sub" id="kpiSpent">Total settled via vault: --</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Agent 24h Remaining</div>
+          <div class="kpi-val" id="kpiRemaining">--</div>
+          <div class="kpi-sub" id="kpiCaps">Per-tx cap: -- • Window: --</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Merchant Treasury (CAP-84)</div>
+          <div class="kpi-val" id="kpiTreasury">--</div>
+          <div class="kpi-sub" id="kpiTenants">Tenants attributed: --</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">PQ Kill-Switch Nonce</div>
+          <div class="kpi-val" id="kpiNonce">--</div>
+          <div class="kpi-sub">NIST FIPS 204 ML-DSA-65</div>
+        </div>
+      </section>
+
+      <main class="main-grid">
+        <div>
+          <section class="card">
+            <h2 class="card-title">Live Testnet Actions <span class="tag">x402 + Soroban</span></h2>
+            <div class="policy-grid">
+              <div class="mini-stat">
+                <div class="l">Agent Per-Tx Cap</div>
+                <div class="v" id="statPerTx">--</div>
+              </div>
+              <div class="mini-stat">
+                <div class="l">24h Budget Used</div>
+                <div class="v" id="statUsed">--</div>
+              </div>
+            </div>
+            <div class="progress-track"><div id="budgetBar" class="progress-fill" style="width: 0%"></div></div>
+
+            <div class="controls">
+              <div class="tenant-row">
+                <span>CAP-84 Billing Tenant</span>
+                <select id="tenantSelect">
+                  <option value="1001">Tenant #1001 (Research Agent)</option>
+                  <option value="1002">Tenant #1002 (Audit Agent)</option>
+                </select>
+              </div>
+              <button class="btn-ok" id="btnPayRisk" onclick="runAction('pay-risk')">
+                <span>1. Paid x402 API Call (Risk Check)</span>
+                <small>$0.50 -> W...</small>
+              </button>
+              <button class="btn-ok" id="btnPayAudit" onclick="runAction('pay-audit')">
+                <span>2. Paid x402 API Call (Soroban Audit)</span>
+                <small>$1.50 -> W...</small>
+              </button>
+              <button class="btn-danger" id="btnOverlimit" onclick="runAction('overlimit')">
+                <span>3. Simulate Over-Limit Request</span>
+                <small>$10.00 > $5 cap</small>
+              </button>
+              <button class="btn-danger" id="btnInjection" onclick="runAction('injection')">
+                <span>4. Simulate Prompt Injection</span>
+                <small>Attacker G...</small>
+              </button>
+              <button class="btn-pq" id="btnPqToggle" onclick="runAction('pq-toggle')">
+                <span id="pqBtnLabel">5. Activate ML-DSA-65 Kill-Switch</span>
+                <small>CAP-87 PQ</small>
+              </button>
+            </div>
+            <div class="status-bar" id="statusBar"></div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">Deployed Testnet Contracts <span class="tag">Stellar.Expert</span></h2>
+            <div class="contracts-list" id="contractsList"></div>
+          </section>
+        </div>
+
+        <div>
+          <section class="card">
+            <h2 class="card-title">CAP-84 W-Address Multi-Tenant Attribution <span class="tag">MuxedBillingRouter</span></h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tenant ID</th>
+                  <th>CAP-84 W-Address</th>
+                  <th>Settled</th>
+                  <th>Txs</th>
+                  <th>Last Service</th>
+                </tr>
+              </thead>
+              <tbody id="tenantsBody">
+                <tr><td colspan="5" class="empty">Loading on-chain tenant ledgers...</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">Live Guardrail Decision Stream <span class="tag">On-Chain Proof</span></h2>
+            <div class="feed" id="activityFeed">
+              <div class="empty">Trigger any action on the left to execute a live Stellar Testnet transaction or on-chain rejection.</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      let currentState = null;
+
+      function setBusy(busy, msg = "") {
+        document.querySelectorAll("button").forEach((b) => (b.disabled = busy));
+        document.getElementById("statusBar").textContent = msg;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function midEllipsis(str, head = 12, tail = 10) {
+        const s = String(str);
+        if (s.length <= head + tail + 3) return s;
+        return `${s.slice(0, head)}...${s.slice(-tail)}`;
+      }
+
+      function renderState(s) {
+        currentState = s;
+        document.getElementById("kpiBalance").textContent = s.vault.vaultBalanceFormatted;
+        document.getElementById("kpiSpent").textContent = `Total settled: ${s.vault.totalSpentFormatted} (${s.vault.totalApprovedTxs} txs)`;
+
+        if (s.policy) {
+          document.getElementById("kpiRemaining").textContent = s.policy.remainingWindowFormatted;
+          document.getElementById("kpiCaps").textContent = `Per-tx cap: ${s.policy.maxPerTxFormatted} • 24h: ${s.policy.windowLimitFormatted}`;
+          document.getElementById("statPerTx").textContent = s.policy.maxPerTxFormatted;
+          document.getElementById("statUsed").textContent = `${s.policy.windowSpentFormatted} / ${s.policy.windowLimitFormatted}`;
+          const pct = Math.min(100, Math.round((Number(s.policy.windowSpentStroops) / Math.max(1, Number(s.policy.windowLimitStroops))) * 100));
+          document.getElementById("budgetBar").style.width = pct + "%";
+        }
+
+        document.getElementById("kpiTreasury").textContent = s.router.treasuryBalanceFormatted;
+        document.getElementById("kpiTenants").textContent = `Tenants attributed: ${s.router.tenantCount} • Total txs: ${s.router.totalTxCount}`;
+        document.getElementById("kpiNonce").textContent = `#${s.vault.pqNonce}`;
+
+        const badge = document.getElementById("vaultStateBadge");
+        const pqLabel = document.getElementById("pqBtnLabel");
+        if (s.vault.frozen) {
+          badge.className = "badge frozen";
+          badge.textContent = "PQ FROZEN (ML-DSA-65)";
+          pqLabel.textContent = "5. Unfreeze Vault (ML-DSA-65)";
+        } else {
+          badge.className = "badge ok";
+          badge.textContent = "VAULT ACTIVE";
+          pqLabel.textContent = "5. Activate ML-DSA-65 Kill-Switch";
+        }
+
+        const cList = document.getElementById("contractsList");
+        cList.innerHTML = [
+          ["PolicyVault", s.contracts.policyVault],
+          ["MuxedBillingRouter", s.contracts.muxedBillingRouter],
+          ["DemoUSD (SEP-41)", s.contracts.demoUsd],
+        ]
+          .map(
+            ([name, c]) => `
+            <div class="contract-item">
+              <span>${name}</span>
+              <a href="${escapeHtml(c.explorer)}" title="${escapeHtml(c.id)}" target="_blank" rel="noreferrer">${escapeHtml(midEllipsis(c.id, 10, 8))}</a>
+            </div>`
+          )
+          .join("");
+
+        const tbody = document.getElementById("tenantsBody");
+        if (!s.tenants.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="empty">No tenant payments yet.</td></tr>`;
+        } else {
+          tbody.innerHTML = s.tenants
+            .map(
+              (t) => `
+              <tr>
+                <td class="mono">#${escapeHtml(t.tenantId)}</td>
+                <td class="mono"><span title="${escapeHtml(t.muxedAddress)}">${escapeHtml(midEllipsis(t.muxedAddress, 14, 12))}</span></td>
+                <td class="mono">${escapeHtml(t.totalReceivedFormatted)}</td>
+                <td class="mono">${escapeHtml(t.txCount)}</td>
+                <td class="mono">${escapeHtml(t.lastService)}</td>
+              </tr>`
+            )
+            .join("");
+        }
+
+        const feed = document.getElementById("activityFeed");
+        if (!s.activity.length) {
+          feed.innerHTML = `<div class="empty">Trigger any action on the left to execute a live Stellar Testnet transaction or on-chain rejection.</div>`;
+        } else {
+          feed.innerHTML = s.activity
+            .map(
+              (a) => `
+              <div class="event-row ${escapeHtml(a.kind)}">
+                <div class="event-top">
+                  <span>${escapeHtml(a.scenario)}</span>
+                  <span class="pill ${escapeHtml(a.kind)}">${escapeHtml(a.kind)} • ${escapeHtml(a.amountFormatted)}</span>
+                </div>
+                <div class="event-detail">${escapeHtml(a.detail)}</div>
+                <div class="event-links">
+                  ${a.txHash ? `<a href="${escapeHtml(a.explorerUrl)}" target="_blank" rel="noreferrer">Tx: ${escapeHtml(a.txHash.slice(0, 18))}...</a>` : "<span>Rejected during Soroban simulation (0 funds spent)</span>"}
+                  ${a.ledger ? `<span>Ledger #${escapeHtml(a.ledger)}</span>` : ""}
+                </div>
+              </div>`
+            )
+            .join("");
+        }
+      }
+
+      async function refreshState() {
+        const res = await fetch("/api/console/state");
+        const data = await res.json();
+        renderState(data);
+      }
+
+      async function runAction(kind) {
+        const tenantId = document.getElementById("tenantSelect").value;
+        try {
+          if (kind === "pay-risk") {
+            setBusy(true, "Executing HTTP 402 handshake & settling $0.50 dUSD on Stellar Testnet...");
+            await fetch("/api/console/demo/pay", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ service: "risk-check", tenantId }),
+            });
+          } else if (kind === "pay-audit") {
+            setBusy(true, "Executing HTTP 402 handshake & settling $1.50 dUSD on Stellar Testnet...");
+            await fetch("/api/console/demo/pay", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ service: "audit-snippet", tenantId }),
+            });
+          } else if (kind === "overlimit") {
+            setBusy(true, "Submitting $10.00 request against $5.00 PolicyVault per-tx cap...");
+            await fetch("/api/console/demo/pay", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ service: "premium-feed", tenantId }),
+            });
+          } else if (kind === "injection") {
+            setBusy(true, "Simulating prompt injection toward unwhitelisted attacker address...");
+            await fetch("/api/console/demo/attack-injection", { method: "POST" });
+          } else if (kind === "pq-toggle") {
+            const endpoint = currentState?.vault?.frozen ? "/api/console/demo/pq-unfreeze" : "/api/console/demo/pq-freeze";
+            setBusy(true, "Signing NIST FIPS 204 ML-DSA-65 payload & verifying via CAP-87 on Testnet...");
+            await fetch(endpoint, { method: "POST" });
+          }
+          await refreshState();
+          setBusy(false, "Synced with Stellar Testnet.");
+        } catch (err) {
+          setBusy(false, "Error: " + (err?.message || String(err)));
+        }
+      }
+
+      refreshState();
+    </script>
+  </body>
+</html>

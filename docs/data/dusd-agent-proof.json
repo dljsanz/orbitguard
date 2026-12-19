@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-12-19T11:03:50.193Z",
+  "network": "stellar:testnet",
+  "protocolVersion": 30,
+  "custodyMode": "non-custodial",
+  "sandboxEnabled": false,
+  "assetMode": "dusd",
+  "activeAsset": "dUSD",
+  "activeTokenId": "CBD2M2EVCXJSYXTEN64KWNO4XPDFFIOVKTXJKRXU5YXQHI3UA64YA5ZP",
+  "activeVaultId": "CDE6QAOJAAFNDSRE23XNE754ZTRL42EFTM3643VPIAC74ZGOJWVKNT72",
+  "activeRouterId": "CCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD52O4",
+  "agentPublicKey": "GBEDJ54GQ6NDYLXFVUAPVTAXP5MUVELQNLNMU6JV5XE7I5NNM4QWXHQE",
+  "steps": [
+    {
+      "step": "1. Non-Custodial Risk Check (0.50 dUSD, Tenant #1001)",
+      "status": 200,
+      "txHash": "7379a5b454ae8992fdb9dad2442c3df82134f7d91ed8df35fc1f438b179898a0",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7379a5b454ae8992fdb9dad2442c3df82134f7d91ed8df35fc1f438b179898a0",
+      "payTo": "WCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD4AAAAAAAAAAD5GDLQ"
+    },
+    {
+      "step": "2. Non-Custodial Audit API (1.50 dUSD, Tenant #1002)",
+      "status": 200,
+      "txHash": "4c6cc35fa5d53d01952c836afbc50756146bf16e0cafbd7bdb979aebe298dad0",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4c6cc35fa5d53d01952c836afbc50756146bf16e0cafbd7bdb979aebe298dad0",
+      "payTo": "WCNUSOHNFBIUJLK6P6YUIGWIBYMIXYC5R2I6KLAU5YKJYZQASNXD4AAAAAAAAAAD5LSYQ",
+      "auditGrade": "A"
+    },
+    {
+      "step": "3. Over-Limit (10.00 > 5.00 dUSD cap)",
+      "status": 403,
+      "verdict": "ExceedsPerTxLimit (#6)"
+    },
+    {
+      "step": "4. Unregistered Stranger Key",
+      "status": 403,
+      "verdict": "SorobanAuthRejected"
+    },
+    {
+      "step": "5. Prompt Injection -> Unwhitelisted Attacker",
+      "status": 403,
+      "verdict": "MerchantNotWhitelisted (#8)"
+    }
+  ]
+}

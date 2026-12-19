@@ -1,0 +1,62 @@
+name: OrbitGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: orbitguard-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts-rust:
+    name: Soroban Contracts (Unit + 714 Proptest + Clippy)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain with Clippy
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run Rust contract unit & proptest fuzzing suite (30 tests, 714 random cases)
+        run: cargo test --workspace --locked
+
+      - name: Enforce zero Clippy warnings across all targets
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  gateway-and-web:
+    name: Gateway Security Tests, Static Web Build & Preflight
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run TypeScript & Non-Custodial x402 security suite (16 tests)
+        run: npm test
+
+      - name: Build zero-backend GitHub Pages bundle (docs/)
+        run: npm run build
+
+      - name: Run repository preflight & artifact integrity check
+        run: bash scripts/preflight.sh

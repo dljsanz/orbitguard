@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='white'%3EOG%3C/text%3E%3C/svg%3E" />
+    <title>OrbitGuard v2.1 — Live Narrated Walkthrough Player</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --surface: #121826;
+        --surface-2: #182032;
+        --border: #263147;
+        --text: #eef2f8;
+        --muted: #8fa0bc;
+        --accent: #38bdf8;
+        --ok: #22c55e;
+        --pq: #a855f7;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: radial-gradient(circle at 18% 0%, #162238 0%, var(--bg) 55%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 18px 22px 40px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #0ea5e9, #a855f7);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 14px;
+        color: #fff;
+      }
+      h1 { margin: 0; font-size: 18px; font-weight: 700; }
+      .sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+      .nav-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .nav-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .nav-btn.primary {
+        border-color: rgba(56, 189, 248, 0.65);
+        background: rgba(14, 165, 233, 0.16);
+        color: #e0f2fe;
+      }
+      .nav-btn:hover { border-color: var(--accent); }
+      .player-card {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      video {
+        width: 100%;
+        display: block;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: #05080f;
+        aspect-ratio: 16 / 10;
+      }
+      .chapters {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .chap-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 9px 10px;
+        text-align: left;
+        cursor: pointer;
+        font-family: var(--sans);
+        transition: border-color 0.15s;
+      }
+      .chap-btn:hover { border-color: var(--accent); }
+      .chap-time {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .chap-title {
+        margin-top: 3px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .meta-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .meta-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .meta-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .meta-val {
+        margin-top: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .meta-val a { color: var(--accent); text-decoration: none; }
+      .meta-val a:hover { text-decoration: underline; }
+      @media (max-width: 900px) {
+        .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .meta-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body class="notranslate">
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <div class="logo">OG</div>
+          <div>
+            <h1>OrbitGuard v2.1 — Live Narrated Walkthrough</h1>
+            <p class="sub">117s English-Narrated Stellar Protocol 30 Demo (H.264 + AAC 48kHz Stereo • Zero Download Required)</p>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <a class="nav-btn primary" href="./index.html">Open Live Console</a>
+          <a class="nav-btn" href="./architecture.png" target="_blank" rel="noreferrer">Architecture Diagram</a>
+          <a class="nav-btn" href="https://github.com/dljsanz/orbitguard" target="_blank" rel="noreferrer">GitHub Repo</a>
+          <a class="nav-btn" href="https://github.com/dljsanz/orbitguard/releases/download/v2.0.0/orbitguard-v2-demo.mp4" download>Download MP4 (5.3 MB)</a>
+        </div>
+      </header>
+
+      <section class="player-card">
+        <video id="demoPlayer" controls playsinline preload="metadata" poster="./console-preview.png">
+          <source src="./media/orbitguard-v2-demo.mp4" type="video/mp4" />
+          <source src="https://github.com/dljsanz/orbitguard/releases/download/v2.0.0/orbitguard-v2-demo.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+          <a href="https://github.com/dljsanz/orbitguard/releases/download/v2.0.0/orbitguard-v2-demo.mp4">Download MP4 directly</a>.
+        </video>
+
+        <div class="chapters">
+          <button class="chap-btn" data-seek="0">
+            <div class="chap-time">0:00</div>
+            <div class="chap-title">Non-Custodial Architecture</div>
+          </button>
+          <button class="chap-btn" data-seek="18">
+            <div class="chap-time">0:18</div>
+            <div class="chap-title">Direct RPC + Freighter / Varial</div>
+          </button>
+          <button class="chap-btn" data-seek="38">
+            <div class="chap-time">0:38</div>
+            <div class="chap-title">CAP-84 W-Address Codec</div>
+          </button>
+          <button class="chap-btn" data-seek="58">
+            <div class="chap-time">0:58</div>
+            <div class="chap-title">On-Chain Defenses (#6 / #8)</div>
+          </button>
+          <button class="chap-btn" data-seek="86">
+            <div class="chap-time">1:26</div>
+            <div class="chap-title">CAP-87 ML-DSA-65 Freeze</div>
+          </button>
+        </div>
+      </section>
+
+      <section class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Protocol 30 Triple-CAP Stack</div>
+          <div class="meta-val">
+            CAP-84 <code>W...</code> multi-tenant billing • CAP-87 <code>ML-DSA-65</code> freeze + <code>rotate_pq_key</code> • CAP-88 dual-clock sub-second burst guard.
+          </div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Official Native XLM SAC + DemoUSD</div>
+          <div class="meta-val">
+            Live verified on <a href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" target="_blank" rel="noreferrer">Native XLM SAC</a> (<code>CD5O5U...TSBOC</code>) &amp; SEP-41 DemoUSD (<code>CDE6QA...NT72</code>).
+          </div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Verification &amp; Fuzzing</div>
+          <div class="meta-val">
+            46/46 automated tests + 714 randomized <code>proptest</code> cases passing with 0 Clippy warnings and GitHub Actions CI.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const player = document.getElementById("demoPlayer");
+      document.querySelectorAll(".chap-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sec = Number(btn.getAttribute("data-seek") || "0");
+          player.currentTime = sec;
+          player.play().catch(() => {});
+        });
+      });
+    </script>
+  </body>
+</html>
